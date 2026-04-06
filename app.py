@@ -1,7 +1,7 @@
 import os
 
-def insecure_function():
-    password = "hardcoded_password"  # Secret exposed
-    os.system("ls -la")  # Command injection risk
+API_KEY = os.getenv("API_KEY")  # ✅ secure
 
-insecure_function()
+def login(password):
+    if password == os.getenv("ADMIN_PASS"):
+        print("Logged in")
